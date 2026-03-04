@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6dd62e0c-0556-4c84-8816-d7a0988dda6a",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8089/run",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pipeline",
+              "value": "a"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        240,
+        -240
+      ],
+      "id": "2cae94fd-e8a0-48a6-991d-7dfd41f8e77e",
+      "name": "HTTP Request"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "7139ff4d6adb352614a859edfd1aa8fa5cddf7483ca35569028602bc24bb0750"
+  }
+}

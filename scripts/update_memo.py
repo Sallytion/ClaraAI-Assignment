@@ -72,7 +72,7 @@ Return ONLY valid JSON — no markdown, no explanation, no extra text. The outpu
         model="minimax/minimax-m2.5:free",
         messages=[{"role": "user", "content": prompt}],
         temperature=0.2,
-        max_tokens=5000,
+        max_tokens=16000,
     )
 
     return response.choices[0].message.content
