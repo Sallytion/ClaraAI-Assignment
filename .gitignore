@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables (contains secrets)
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Audio files (confidential — do not publish raw recordings)
+dataset/**/*.mp3
+dataset/**/*.m4a
+dataset/**/*.wav
+dataset/**/*.ogg
+
+# Old root-level audio files
+*.mp3
+*.m4a
+
+# Whisper testing folder (legacy)
+whisper/
