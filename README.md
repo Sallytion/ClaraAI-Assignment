@@ -47,7 +47,7 @@ The pipeline exposes a **FastAPI REST server** (`api.py`) running on port `8089`
 | **STT (Speech-to-Text)** | Groq Whisper (`whisper-large-v3`) | Free tier |
 | **LLM (Extraction & Generation)** | MiniMax M2.5 via Kilo Code | Free |
 | **Storage** | Local JSON files in Git repo | Free |
-| **Orchestration** | Python CLI (`run.py`) | Free |
+| **Orchestration** | n8n (via `run.py`) | Free |
 
 ---
 

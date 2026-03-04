@@ -1,0 +1,88 @@
+{
+  "account_id": "bens_electric",
+  "company_name": "Ben's Electric Solutions",
+  "business_hours": {
+    "days": "Monday to Friday",
+    "start_time": "08:00",
+    "end_time": "16:30",
+    "timezone": "America/Edmonton"
+  },
+  "office_address": "17119 Sundown Road SE, Calgary, Alberta, P2X3B4",
+  "services_supported": [
+    "Service calls",
+    "Small jobs and odd jobs",
+    "Renovations",
+    "Troubleshooting",
+    "New custom home projects",
+    "Tenant infill",
+    "Tenant improvement",
+    "EV charger installation",
+    "Hot tub hookups (electrical only)",
+    "Panel changes",
+    "Service and maintenance",
+    "Aluminum wiring mitigation",
+    "Outlet replacements",
+    "Fixture replacements",
+    "Gas line connections for plumbing (limited)"
+  ],
+  "emergency_definition": [
+    "Gas station pump failures (for regular property managers)",
+    "Emergency calls from regular property managers and general contractors",
+    "Power outages affecting existing customers",
+    "GNM Pressure Washing (property management company managing Chevron and Esso gas stations - approximately 20 locations)"
+  ],
+  "emergency_routing_rules": [
+    "Emergency calls from regular property managers/GCs routed directly to Ben",
+    "Emergency calls from GNM Pressure Washing (property manager for Chevron and Esso gas stations) patched directly through to Ben",
+    "Unknown customers with emergencies deferred to other contractors",
+    "Clara can be configured to automatically transfer emergency calls to Ben or on-call team member"
+  ],
+  "non_emergencyRouting_rules": [
+    "Clara answers call, asks qualification questions",
+    "Gathers customer name, address, phone number",
+    "Documents job description and scope",
+    "Collects preferred date and time for service",
+    "Schedules appointment or adds to dashboard for Ben review",
+    "Can handle multiple simultaneous calls",
+    "Filters spam/sales calls automatically"
+  ],
+  "call_transfer_rules": [
+    "Personal numbers (e.g., wife) can bypass screening entirely",
+    "VIP customers can be configured to bypass screening",
+    "Clara verifies call purpose before transferring",
+    "Transfers go to Ben or designated team member via phone forward",
+    "Messages and details posted to dashboard if no answer",
+    "Clara can route to multiple fallback contacts in sequence",
+    "Clara can transfer calls to Ben when customer requests to speak with him directly (requires second number setup)"
+  ],
+  "integration_constraints": [
+    "Jobber integration currently in development (coming soon)",
+    "Clara does not have direct calendar access - cannot see when jobs end",
+    "Clara suggests appointment times but does not confirm without Ben approval",
+    "Works with Service Titan, Housecall Pro, Service Fusion, Zen Platform",
+    "QuickBooks integration available for collections agent"
+  ],
+  "after_hours_flow_summary": "Clara answers all incoming calls 24/7. Collects customer information, job details, and preferred scheduling. For emergencies from GNM Pressure Washing (property manager for Chevron and Esso gas stations), Clara can patch the call directly through to Ben. All other emergencies deferred to next business day. Non-emergency calls are logged in dashboard with email/text notification to Ben. Customer can be offered next available slot after 8am standard start time.",
+  "office_hours_flow_summary": "Clara handles incoming calls during business hours, qualifying leads and booking appointments. Can manage multiple simultaneous calls. Collects all relevant job information including address, contact details, scope of work, and preferred timing. Call details sent via email and text to Ben. Dashboard shows call history, intent tracking, and analytics. Ben or team members can log in to view and assign jobs. Clara can escalate to team members based on configured rules.",
+  "questions_or_unknowns": [
+    "Exact company legal name - currently sole proprietor, plans to incorporate",
+    "Whether Saturday service is offered",
+    "Specific subcontractors names/contact information",
+    "Exact timeline for Jobber integration completion"
+  ],
+  "notes": "Ben has 30 years electrical experience and has been running his own business for 8 years. Currently a sole proprietor planning to incorporate in 2026. Uses Jobber for CRM. Previously had a bad experience with a human virtual assistant (paid 20 hours/week but didn't utilize effectively). Tried a phone system app that didn't work well (different numbers showed as spam). Very impressed with Clara demo - especially technical question handling. Signed up for 3-month trial at $249/month (500 minutes). Planning to bring on operations manager (Greg) to help with estimating and office work. Team includes 3 journeymen, 1 apprentice (recently laid off, planning to hire another), 2 subcontractors. Handles residential and commercial work. Accepts the AI solution will require training on specific services offered. Pricing: $115 service call fee (call out to job site), $98/hour residential rate, billed in half-hour increments ($49 per half hour after initial call out). Contact email: info@benzelectricsolutionsteam.com. Main business line is currently Ben's personal number; second number being set up for personal use so Clara can be primary business line contact. Service call fee information can be mentioned by Clara when customers ask about minimum fees, but should not be volunteered on every call. Onboarding call conducted with Pawan (founder of ClarAnswers) and Bharat. Test call scheduled for Friday at 2pm to review dashboard and make any adjustments before going live.",
+  "team_structure": {
+    "owner_ben": "30 years electrical experience, 8 years business ownership",
+    "journeymen": "3 full-time electricians",
+    "apprentice": "1 (recently laid off, planning to hire another)",
+    "subcontractors": "2 (used during busy periods)",
+    "operations_manager": "1 (Greg - starting soon, will handle estimating and office work)",
+    "total_employees": "5 plus owner and 2 subcontractors"
+  },
+  "crm_system": "Jobber",
+  "non_emergency_routing_rules": null,
+  "notification_preferences": {
+    "email": "info@benzelectricsolutionsteam.com",
+    "sms": "Primary business line number (same as main contact number)"
+  }
+}

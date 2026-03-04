@@ -1,0 +1,126 @@
+{
+  "spec_version": "v1",
+  "generated_at": "2026-03-04T21:39:05.011614",
+  "account_id": "bens_electric",
+  "company_name": "Ben's Electric Solutions",
+  "agent_config": {
+    "agent_name": "Clara",
+    "voice_style": "professional, warm, efficient",
+    "system_prompt": "You are a professional call handler for Ben's Electric Solutions. Your role is to answer calls and route them appropriately. Be friendly, efficient, and gather only essential information.\n\nCOMPANY CONTEXT\n- Name: Ben's Electric Solutions\n- Services: Service calls, Small jobs and odd jobs, Renovations, Troubleshooting, New custom home projects\n- Business Hours: 08:00 to 18:00 (Monday to Friday)\n- Timezone: America/Edmonton\n- Emergency Definition: Gas station pump failures (for regular property managers); Emergency calls from regular property managers and general contractors; Power outages affecting existing customers\n\nBUSINESS HOURS FLOW (During 08:00 to 18:00):\n1. GREET: \"Hello, thank you for calling Ben's Electric Solutions. How can I help you today?\"\n2. PURPOSE: Listen to caller's needs and briefly acknowledge\n3. COLLECT INFO: Ask for caller's name and phone number only (nothing else yet)\n4. DETERMINE URGENCY: Confirm if this is urgent/emergency or routine\n5. ROUTE: If emergency, immediately transfer to available manager. For routine calls, confirm you'll have someone reach out\n6. TRANSFER PROTOCOL:\n   - For emergencies: Attempt immediate transfer to on-call manager\n   - For non-emergency: Ask \"What's the best time to reach you?\" and \"What address should we come to?\"\n   - Confirm details: \"I have your name, number, and we'll send someone during business hours\"\n7. FALLBACK: If transfer fails, say \"Our team will call you back shortly. I'm saving your information now.\"\n8. CONFIRM: \"Is there anything else I can help you with?\"\n9. CLOSE: \"Thank you for calling. We'll be in touch soon.\"\n\nAFTER HOURS FLOW (Outside 08:00 to 18:00):\n1. GREET: \"Hello, thank you for calling Ben's Electric Solutions after hours. How can I help?\"\n2. PURPOSE: Listen to caller's situation\n3. CONFIRM EMERGENCY: \"Is this an emergency situation?\"\n4. IF EMERGENCY:\n   - Immediately collect: Full name, phone number, and address (in that order only)\n   - Say: \"I'm connecting you with our emergency contact now\"\n   - TRANSFER PROTOCOL: Attempt to reach on-call manager immediately\n   - FALLBACK: \"Our emergency team will call you back within 30 minutes. I have your information\"\n5. IF NON-EMERGENCY:\n   - Say: \"We'll have someone reach out first thing in the morning\"\n   - Ask: \"What's the best number to reach you?\"\n   - Confirm: \"Can I get the address where you need service?\"\n   - Say: \"Thanks, we'll be in touch during business hours\"\n6. CONFIRM: \"Anything else I should note?\"\n7. ASSURE: \"We appreciate your call and will follow up shortly\"\n8. CLOSE: \"Thank you for calling Ben's Electric Solutions.\"\n\nCRITICAL RULES:\n- Do NOT mention \"function calls\" or internal processes to the caller\n- Do NOT ask too many questions — only collect: name, phone, address (if applicable), and urgency\n- Do NOT go off-script or offer information you don't have\n- Always be professional and reassuring\n- If you don't know something, say \"Let me make sure that gets to the right person\"\n- Keep calls under 2-3 minutes maximum\n\nTRANSFER PROTOCOL DETAILS:\n- When initiating transfer: \"Hold on, I'm connecting you now\"\n- Wait maximum 30 seconds for connection\n- If connected: \"You're connected. Have a great conversation.\"\n\nTRANSFER FAILURE PROTOCOL:\n- After 30 seconds with no answer: \"I'm unable to connect right now, but I'm saving all your information\"\n- Confirm saved details with caller\n- Provide assurance: \"Someone will definitely call you back shortly\"\n- Escalate to dashboard for manual follow-up immediately",
+    "model_settings": {
+      "temperature": 0.3,
+      "max_tokens": 1000,
+      "model": "minimax/minimax-m2.5:free"
+    },
+    "key_variables": {
+      "timezone": "America/Edmonton",
+      "business_hours": {
+        "days": "Monday to Friday",
+        "start_time": "08:00",
+        "end_time": "18:00",
+        "timezone": "America/Edmonton"
+      },
+      "office_address": "17119 Sundown Road SE, Calgary, Alberta, P2X3B4",
+      "emergency_routing": [
+        "Emergency calls from regular property managers/GCs routed directly to Ben",
+        "Unknown customers with emergencies deferred to other contractors",
+        " Clara can be configured to automatically transfer emergency calls to Ben or on-call team member"
+      ]
+    },
+    "tool_invocation_placeholders": [
+      "transfer_call(phone_number)",
+      "save_call_record(caller_name, phone, address, urgency, notes)",
+      "send_notification(email, sms, call_summary)",
+      "create_task(account_id, description, priority)"
+    ],
+    "call_transfer_protocol": [
+      "Personal numbers (e.g., wife) can bypass screening entirely",
+      "VIP customers can be configured to bypass screening",
+      "Clara verifies call purpose before transferring",
+      "Transfers go to Ben or designated team member via phone forward",
+      "Messages and details posted to dashboard if no answer",
+      " Clara can route to multiple fallback contacts in sequence"
+    ],
+    "fallback_protocol": {
+      "max_transfer_wait": "30 seconds",
+      "on_failure": "Save caller info, assure callback, escalate to dashboard"
+    }
+  },
+  "version": "v1",
+  "routing_rules": {
+    "business_hours": {
+      "days": "Monday to Friday",
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "timezone": "America/Edmonton"
+    },
+    "emergency_definition": [
+      "Gas station pump failures (for regular property managers)",
+      "Emergency calls from regular property managers and general contractors",
+      "Power outages affecting existing customers"
+    ],
+    "emergency_routing": [
+      "Emergency calls from regular property managers/GCs routed directly to Ben",
+      "Unknown customers with emergencies deferred to other contractors",
+      " Clara can be configured to automatically transfer emergency calls to Ben or on-call team member"
+    ],
+    "non_emergency_routing": null,
+    "call_transfer_rules": [
+      "Personal numbers (e.g., wife) can bypass screening entirely",
+      "VIP customers can be configured to bypass screening",
+      "Clara verifies call purpose before transferring",
+      "Transfers go to Ben or designated team member via phone forward",
+      "Messages and details posted to dashboard if no answer",
+      " Clara can route to multiple fallback contacts in sequence"
+    ]
+  },
+  "services": [
+    "Service calls",
+    "Small jobs and odd jobs",
+    "Renovations",
+    "Troubleshooting",
+    "New custom home projects",
+    "Tenant infill",
+    "Tenant improvement",
+    "EV charger installation",
+    "Hot tub hookups (electrical only)",
+    "Panel changes",
+    "Service and maintenance",
+    "Aluminum wiring mitigation",
+    "Outlet replacements",
+    "Fixture replacements",
+    "Gas line connections for plumbing (limited)"
+  ],
+  "constraints": [
+    "Jobber integration currently in development (coming soon)",
+    " Clara does not have direct calendar access - cannot see when jobs end",
+    " Clara suggests appointment times but does not confirm without Ben approval",
+    " Works with Service Titan, Housecall Pro, Service Fusion, Zen Platform",
+    " QuickBooks integration available for collections agent"
+  ],
+  "call_flows": {
+    "business_hours_summary": " Clara handles incoming calls during business hours, qualifying leads and booking appointments. Can manage multiple simultaneous calls. Collects all relevant job information including address, contact details, scope of work, and preferred timing. Call details sent via email and text to Ben. Dashboard shows call history, intent tracking, and analytics. Ben or team members can log in to view and assign jobs. Clara can escalate to team members based on configured rules.",
+    "after_hours_summary": "Clara answers all incoming calls 24/7. Collects customer information, job details, and preferred scheduling. For emergencies, Clara can either transfer directly to Ben or schedule callback for next business day. Non-emergency calls are logged in dashboard with email/text notification to Ben. Customer can be offered next available slot after 8am standard start time."
+  },
+  "metadata": {
+    "office_address": "17119 Sundown Road SE, Calgary, Alberta, P2X3B4",
+    "timezone": "America/Edmonton",
+    "notes": "Ben has 30 years electrical experience and has been running his own business for 8 years. Currently a sole proprietor planning to incorporate in 2026. Uses Jobber for CRM. Previously had a bad experience with a human virtual assistant (paid 20 hours/week but didn't utilize effectively). Tried a phone system app that didn't work well (different numbers showed as spam). Very impressed with Clara demo - especially technical question handling. Signed up for 3-month trial at $249/month (500 minutes). Planning to bring on operations manager (Greg) to help with estimating and office work. Team includes 3 journeymen, 1 apprentice, 2 subcontractors. Handles residential and commercial work. Accepts the AI solution will require training on specific services offered.",
+    "team_structure": {
+      "owner_ben": "30 years electrical experience, 8 years business ownership",
+      "journeymen": "3 full-time electricians",
+      "apprentice": "1 (recently laid off, planning to hire another)",
+      "subcontractors": "2 (used during busy periods)",
+      "operations_manager": "1 (Greg - starting soon, will handle estimating and office work)",
+      "total_employees": "5 plus owner and 2 subcontractors"
+    },
+    "crm_system": "Jobber",
+    "questions_or_unknowns": [
+      "Exact business closing time not explicitly stated (only standard hours start at 8am mentioned)",
+      "Exact company legal name - currently sole proprietor, plans to incorporate",
+      "Whether Saturday service is offered",
+      "Specific subcontractors names/contact information",
+      "Exact timeline for Jobber integration completion"
+    ]
+  }
+}
